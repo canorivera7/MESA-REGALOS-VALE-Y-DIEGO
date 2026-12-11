@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Valeria y Diego</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121812);--ink:light-dark(#1c241d,#eef2ea);--soft:light-dark(#5b6858,#b4c0b0);--rose:#2f4a33;--blush:light-dark(#eef2ea,#1c241d);--line:light-dark(#dbe3d5,#2f3a30);--teal:light-dark(#8a6a3b,#d6b37a);--card:light-dark(#fff,#1a221b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+button,a.btn{font:500 16px Jost,sans-serif;min-height:44px;border-radius:999px;padding:0 22px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;border:0}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#inicio{min-height:100svh;display:grid;color:#fff;background:#1c241d url(foto.jpg) center 62%/cover no-repeat;position:relative}
+#inicio::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,16,10,.55) 0%,rgba(10,16,10,.15) 45%,rgba(10,16,10,.65) 100%)}
+#inicio>*{position:relative}
+.hero{display:grid;place-items:start center;text-align:center;padding:9vh 20px 48px;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.hero>div{display:flex;flex-direction:column;align-items:center;min-height:calc(100svh - 9vh - 48px)}
+.hero .btn.blanco{margin-top:auto;text-shadow:none}
+.hero small{font-size:15px;letter-spacing:.02em;opacity:.85}
+.hero h1{font-size:clamp(48px,11vw,104px);margin:14px 0 6px;font-weight:500}
+.hero h1 i{font-style:italic;font-weight:500}
+.fecha{font-family:"Cormorant Garamond",serif;font-size:clamp(24px,4vw,34px)}
+.lugar{font-size:17px;opacity:.9;margin-top:4px}
+.cuenta{display:flex;gap:22px;justify-content:center;margin:26px 0 30px;flex-wrap:wrap}
+.cuenta div{min-width:64px}
+.cuenta b{display:block;font:600 34px "Cormorant Garamond",serif}
+.cuenta span{font-size:13px;opacity:.85}
+.btn.blanco{background:#fff;color:var(--rose);font-size:17px;padding:0 30px;min-height:52px}
+.btn.blanco:hover{background:#eef2ea}
+</style>
+<section id="inicio">
+  <div class="hero">
+    <div>
+      <small>Nos casamos</small>
+      <h1>Valeria <i>y</i> Diego</h1>
+      <div class="fecha">7 de agosto de 2027</div>
+      <div class="lugar">Monterrey, Nuevo León</div>
+      <div class="cuenta" id="cuenta"></div>
+      <a class="btn blanco" href="#regalos">Ver mesa de regalos</a>
+    </div>
+  </div>
+</section>
+
+<style>
+#regalos{padding:28px 0 64px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.top a{color:var(--rose);text-decoration:none;font-weight:500}
+.top h2{font-size:clamp(34px,6vw,48px)}
+.intro{color:var(--soft);max-width:62ch;margin:14px 0 20px}
+.barra{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn.filtro{background:var(--blush);color:var(--ink);border:1px solid var(--line)}
+.btn.filtro[aria-expanded=true]{background:var(--rose);color:#fff;border-color:var(--rose)}
+#cuantos{color:var(--soft);font-size:15px}
+.panel{background:var(--blush);border-radius:18px;padding:18px;margin-top:14px;display:grid;gap:16px}
+.panel h4{margin:0 0 8px;font:600 14px Jost,sans-serif;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--card);color:var(--ink);border:1px solid var(--line);font-size:15px;padding:0 16px}
+.chip[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px;margin-top:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.pic{background:#fff;aspect-ratio:1/1;display:grid;place-items:center;padding:14px;border-bottom:1px solid var(--line)}
+.pic img{width:100%;height:100%;object-fit:contain}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.tag{font-size:13px;color:var(--teal);font-weight:600}
+.body h3{font-size:22px}
+.precio{font-weight:600;font-size:18px;margin-top:auto;padding-top:8px}
+.btn.regalar{background:var(--rose);color:#fff;width:100%;margin-top:8px}
+.btn.regalar:hover{background:#243a28}
+.card.ago .pic img{filter:grayscale(1);opacity:.45}
+.badge{display:inline-block;background:var(--ink);color:var(--bg);font-size:13px;font-weight:600;border-radius:999px;padding:2px 10px;align-self:flex-start}
+.btn.regalar:disabled{background:var(--line);color:var(--soft);cursor:not-allowed}
+.vacio{grid-column:1/-1;text-align:center;color:var(--soft);padding:40px 0}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:30px 20px 40px;border-top:1px solid var(--line)}
+</style>
+<section id="regalos" hidden>
+  <div class="wrap">
+    <div class="top">
+      <h2>Mesa de regalos</h2>
+      <a href="#inicio">← Volver al inicio</a>
+    </div>
+    <p class="intro">Gracias por acompañarnos. Si deseas hacernos un regalo, elige uno de la lista y págalo de forma segura con tarjeta a través de Mercado Pago.</p>
+    <div class="barra">
+      <button class="btn filtro" id="bFiltros" aria-expanded="false" aria-controls="panel">Filtros</button>
+      <span id="cuantos"></span>
+    </div>
+    <div class="panel" id="panel" hidden>
+      <div><h4>Tipo de regalo</h4><div class="chips" id="cTipo"></div></div>
+      <div><h4>Precio</h4><div class="chips" id="cPrecio"></div></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<style>
+.modal{position:fixed;inset:0;background:rgba(30,10,18,.55);display:grid;place-items:center;padding:16px;z-index:9}
+.caja{background:var(--card);color:var(--ink);border-radius:22px;max-width:440px;width:100%;padding:24px;text-align:center}
+.caja h3{font-size:30px;margin:6px 0}
+.caja p{color:var(--soft);margin:6px 0 18px}
+.caja .precio{font-size:26px;padding:0;margin-bottom:16px}
+.btn.mp{background:#009ee3;color:#fff;width:100%;min-height:52px;font-size:17px}
+.btn.cerrar{background:transparent;color:var(--soft);margin-top:6px}
+.aviso{font-size:14px;color:var(--rose);margin-top:10px}
+</style>
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTit">
+  <div class="caja">
+    <img id="mImg" alt="" style="width:160px;height:160px;object-fit:contain;background:#fff;border-radius:14px;margin:0 auto 10px;display:block">
+    <div class="tag" id="mTag"></div>
+    <h3 id="mTit"></h3>
+    <p>Serás llevado a Mercado Pago para pagar con tarjeta de crédito o débito.</p>
+    <div class="precio" id="mPrecio"></div>
+    <a class="btn mp" id="mLink" href="#" target="_blank" rel="noopener">Comprar con Mercado Pago</a>
+    <div class="aviso" id="mAviso" hidden>Este regalo aún no tiene link de pago.</div>
+    <button class="btn cerrar" id="mCerrar">Cerrar</button>
+  </div>
+</div>
+
+<footer>Valeria y Diego · 7 de agosto de 2027 · Monterrey, N.L.</footer>
+
+<script>
+{
+/* ====== EDITA AQUÍ TUS REGALOS ======
+   link: link de pago de Mercado Pago de cada regalo.
+   s: stock. Vacío ("") = sin límite. Pon s:0 para marcarlo AGOTADO. */
+const REGALOS=[
+ {n:"Batería Antiadherente de Mármol Negro Madera - 12 Piezas",t:"Cocina",p:4500,img:"img/01.jpg",s:"",link:"https://mpago.li/1zXVL6H"},
+ {n:"Juego de cuchillos de cocina de acero alemán con bloque - 15 piezas",t:"Cocina",p:1900,img:"img/02.jpg",s:"",link:"https://mpago.li/1uwgXqJ"},
+ {n:"Licuadora profesional 1000 W, vaso de Tritán de 2.1 L, 4 velocidades",t:"Cocina",p:1800,img:"img/03.jpg",s:"",link:"https://mpago.li/2fmJGH4"},
+ {n:"Cafetera espresso Philips Serie 2200 superautomática - EP2220/14",t:"Cocina",p:4500,img:"img/04.jpg",s:"",link:"https://mpago.li/1rqYuck"},
+ {n:"Vajilla para 8 personas (24 piezas) - Blanco",t:"Cocina",p:1800,img:"img/05.jpg",s:"",link:"https://mpago.li/1LABkwz"},
+ {n:"Juego de cubiertos de 40 piezas para 8 personas con organizador de cajón",t:"Cocina",p:1400,img:"img/06.jpg",s:"",link:"https://mpago.li/1oFD5mi"},
+ {n:"Juego de 12 vasos Rombos de vidrio Libbey",t:"Cocina",p:450,img:"img/07.jpg",s:"",link:"https://mpago.li/1vhUPKM"},
+ {n:"Freidora de aire digital Gourmia",t:"Cocina",p:1590,img:"img/08.jpg",s:"",link:"https://mpago.li/17qYhNL"},
+ {n:"Tablas de cortar de madera de nogal",t:"Cocina",p:750,img:"img/09.jpg",s:"",link:""},
+ {n:"Juego de utensilios de cocina de acero inoxidable",t:"Cocina",p:990,img:"img/10.jpg",s:"",link:""},
+ {n:"Microondas Samsung 1.4 pies acero inoxidable",t:"Cocina",p:3999,img:"img/11.jpg",s:"",link:""},
+ {n:"Congelador Hisense 5 pies cúbicos, blanco - FC50D6AWX1",t:"Cocina",p:3970,img:"img/12.jpg",s:"",link:""},
+ {n:"Batidora de inmersión con accesorios Cuisinart CSB-179, plateado",t:"Cocina",p:1599,img:"img/13.jpg",s:"",link:""},
+ {n:"Tostador Hamilton Beach de 4 rebanadas grandes con función bagel",t:"Cocina",p:895,img:"img/14.jpg",s:"",link:""},
+ {n:"Sandwichera Hamilton Beach Panini Gourmet",t:"Cocina",p:1285,img:"img/15.jpg",s:"",link:""},
+ {n:"Wafflera belga Heat+ Premium de 4 rebanadas, acero",t:"Cocina",p:829,img:"img/16.jpg",s:"",link:""},
+ {n:"Báscula digital de cocina recargable, 10 kg / 0.1 g",t:"Cocina",p:430,img:"img/17.jpg",s:"",link:""},
+ {n:"Cuchillo eléctrico Reemix con tenedor trinchador",t:"Cocina",p:625,img:"img/18.jpg",s:"",link:""},
+ {n:"Plancha T-fal Puregliss Black and Silver",t:"Hogar",p:1749,img:"img/19.jpg",s:"",link:""},
+ {n:"Plancha vaporizadora de ropa 2 en 1 Rowenta Pure Force",t:"Hogar",p:1690,img:"img/20.jpg",s:"",link:""},
+ {n:"Aspiradora inalámbrica Dyson Digital Slim SV52, escoba y mano, 40 min, pantalla LCD",t:"Hogar",p:5999,img:"img/21.jpg",s:"",link:""},
+ {n:"Calefactor cerámico de torre Lasko",t:"Hogar",p:1100,img:"img/22.jpg",s:"",link:""},
+ {n:"Pantalla Samsung 55 pulgadas UHD 4K Smart TV Tizen",t:"Electrónicos",p:6900,img:"img/23.jpg",s:"",link:""},
+ {n:"Bocina inalámbrica JBL Flip 7, azul",t:"Electrónicos",p:1350,img:"img/24.jpg",s:"",link:""},
+ {n:"Asador de carbón Weber",t:"Exterior",p:5800,img:"img/25.jpg",s:"",link:""}
+];
+const RANGOS=[["Todos",0,1e9],["Hasta $1,000",0,1000],["$1,000 – $3,000",1000.01,3000],["$3,000 – $5,000",3000.01,5000],["Más de $5,000",5000.01,1e9]];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mxn=n=>"$"+n.toLocaleString("es-MX")+" MXN";
+const tipos=["Todos",...new Set(REGALOS.map(r=>r.t))];
+let fTipo="Todos",fRango=0;
+
+function chips(){
+ $("#cTipo").innerHTML=tipos.map(t=>`<button class="btn chip" data-t="${esc(t)}" aria-pressed="${t===fTipo}">${esc(t)}</button>`).join("");
+ $("#cPrecio").innerHTML=RANGOS.map((r,i)=>`<button class="btn chip" data-r="${i}" aria-pressed="${i===fRango}">${r[0]}</button>`).join("");
+}
+function lista(){
+ const [, lo, hi]=RANGOS[fRango];
+ const v=REGALOS.map((r,i)=>({...r,i})).filter(r=>(fTipo==="Todos"||r.t===fTipo)&&r.p>=lo&&r.p<=hi);
+ $("#cuantos").textContent=v.length+(v.length===1?" regalo":" regalos");
+ $("#grid").innerHTML=v.length?v.map(r=>{const ago=r.s===0;return `<article class="card${ago?" ago":""}">
+  <div class="pic"><img src="${esc(r.img)}" alt="${esc(r.n)}" loading="lazy"></div>
+  <div class="body"><span class="tag">${esc(r.t)}</span>${ago?'<span class="badge">Agotado</span>':''}<h3>${esc(r.n)}</h3>
+  <div class="precio">${mxn(r.p)}</div>
+  <button class="btn regalar" data-i="${r.i}"${ago?" disabled":""}>${ago?"Agotado":"Regalar"}</button></div></article>`}).join("")
+  :'<div class="vacio">No hay regalos con esos filtros.</div>';
+}
+function abrir(i){
+ const r=REGALOS[i];if(r.s===0)return;
+ $("#mImg").src=r.img;$("#mImg").alt=r.n;$("#mTag").textContent=r.t;$("#mTit").textContent=r.n;$("#mPrecio").textContent=mxn(r.p);
+ const ok=/^https:\/\/(www\.)?(mpago\.la|mpago\.li|link\.mercadopago\.com\.mx|mercadopago\.com\.mx)\//.test(r.link);
+ $("#mLink").hidden=!ok;$("#mAviso").hidden=ok;if(ok)$("#mLink").href=r.link;
+ $("#modal").hidden=false;$("#mCerrar").focus();
+}
+function cerrar(){$("#modal").hidden=true}
+function ruta(){
+ const g=location.hash==="#regalos";
+ $("#inicio").hidden=g;$("#regalos").hidden=!g;window.scrollTo(0,0);
+}
+function cuenta(){
+ const d=new Date(2027,7,7)-new Date();
+ const dias=Math.max(0,Math.ceil(d/864e5));
+ const m=Math.floor(dias/30.44),rest=dias;
+ $("#cuenta").innerHTML=`<div><b>${rest}</b><span>días</span></div><div><b>${m}</b><span>meses</span></div>`;
+}
+
+$("#bFiltros").addEventListener("click",e=>{const p=$("#panel");p.hidden=!p.hidden;e.currentTarget.setAttribute("aria-expanded",!p.hidden)});
+$("#panel").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;
+ if(b.dataset.t)fTipo=b.dataset.t;else fRango=+b.dataset.r;chips();lista()});
+$("#grid").addEventListener("click",e=>{const b=e.target.closest(".regalar");if(b)abrir(+b.dataset.i)});
+$("#mCerrar").addEventListener("click",cerrar);
+$("#modal").addEventListener("click",e=>{if(e.target.id==="modal")cerrar()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")cerrar()});
+window.addEventListener("hashchange",ruta);
+chips();lista();cuenta();ruta();
+}
+</script>
+</body>
+</html>
